@@ -27,6 +27,8 @@ import Terms from "./pages/Terms";
 import Privacy from "./pages/Privacy";
 import Disclaimer from "./pages/Disclaimer";
 import NotFound from "./pages/NotFound";
+import PrivacyRequest from "./pages/PrivacyRequest";
+import { OptionalAnalytics, PrivacyConsentBanner } from "@/components/PrivacyConsent";
 
 const queryClient = new QueryClient();
 
@@ -68,15 +70,19 @@ const App = () => (
             />
             <Route path="/terms" element={<Terms />} />
             <Route path="/privacy" element={<Privacy />} />
+            <Route path="/privacy-request" element={<PrivacyRequest />} />
             <Route path="/refunds" element={<Refunds />} />
             <Route path="/disclaimer" element={<Disclaimer />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
           <SiteFooter />
+          <PrivacyConsentBanner />
         </BrowserRouter>
-        <SpeedInsights />
-        <Analytics />
+        <OptionalAnalytics>
+          <SpeedInsights />
+          <Analytics />
+        </OptionalAnalytics>
       </TooltipProvider>
     </AuthProvider>
   </QueryClientProvider>

@@ -347,6 +347,52 @@ export type Database = {
         }
         Relationships: []
       }
+      privacy_requests: {
+        Row: {
+          admin_notes: string | null
+          created_at: string
+          desired_outcome: string | null
+          details: string
+          email: string
+          full_name: string | null
+          id: string
+          phone: string | null
+          request_type: string
+          status: string
+          updated_at: string
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          admin_notes?: string | null
+          created_at?: string
+          desired_outcome?: string | null
+          details: string
+          email: string
+          full_name?: string | null
+          id?: string
+          phone?: string | null
+          request_type: string
+          status?: string
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          admin_notes?: string | null
+          created_at?: string
+          desired_outcome?: string | null
+          details?: string
+          email?: string
+          full_name?: string | null
+          id?: string
+          phone?: string | null
+          request_type?: string
+          status?: string
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null
@@ -865,6 +911,17 @@ export type Database = {
         Returns: boolean
       }
       is_paid_member: { Args: { _uid: string }; Returns: boolean }
+      submit_privacy_request: {
+        Args: {
+          _desired_outcome?: string
+          _details: string
+          _email: string
+          _full_name: string
+          _phone: string
+          _request_type: string
+        }
+        Returns: string
+      }
     }
     Enums: {
       app_role: "admin" | "moderator" | "user"

@@ -39,7 +39,7 @@ export default function SignIn() {
           <EmailAuthForm />
         )}
         <p className="mt-8 text-xs text-muted-foreground">
-          By continuing you agree to our <Link to="/terms" className="underline">Terms</Link> and <Link to="/privacy" className="underline">Privacy Policy</Link>.
+          Need help with your data? <Link to="/privacy-request" className="underline">Submit a privacy request</Link>.
         </p>
       </Card>
     </main>

@@ -9,6 +9,7 @@ import { Link } from 'react-router-dom';
 import { BookManagement } from '@/components/admin/BookManagement';
 import { UserManagement } from '@/components/admin/UserManagement';
 import { VendorManager } from '@/components/admin/VendorManager';
+import { PrivacyRequests } from '@/components/admin/PrivacyRequests';
 import { useState, useEffect } from 'react';
 import { toast } from 'sonner';
 
@@ -122,6 +123,8 @@ export default function Admin() {
             </Link>
           </Button>
         </div>
+
+        <PrivacyRequests />
 
         {/* Users, subscriptions & revenue */}
         <div className="mb-10">

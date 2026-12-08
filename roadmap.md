@@ -58,3 +58,8 @@
 
 - [x] Switch both plans to naira: ₦8,000 monthly and ₦80,000 annually across the upgrade window, dashboard badge, admin metrics, Terms and Refunds, plus backend amount/currency checks and tests.
 - [ ] Update the two Flutterwave hosted payment links to charge ₦8,000 and ₦80,000 in NGN; blocked until the links are edited in the Flutterwave dashboard, since the app cannot change what a hosted link charges.
+# NDPC privacy framework
+- [x] Update the privacy notice for email sign-in, lawful bases, retention, international processing, reader rights, grievance handling and NDPC complaints.
+- [x] Add explicit sign-up notice and visible analytics accept/reject controls with withdrawal.
+- [x] Add authenticated data export, account deletion and a public privacy-rights request channel with admin handling.
+- [ ] Add focused tests, verify desktop/mobile flows, document operational registration, processor, breach and audit duties, then commit.

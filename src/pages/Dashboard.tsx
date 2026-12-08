@@ -11,6 +11,7 @@ import { FREE_TRIALS, getDeviceUses } from "@/lib/trialLimit";
 import { UserMenu, userDisplay } from "@/components/UserMenu";
 import { UpgradeModal } from "@/components/UpgradeModal";
 import BookCover from "@/components/BookCover";
+import { PrivacyControls } from "@/components/PrivacyControls";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -243,6 +244,7 @@ export default function Dashboard() {
             ))}
           </TabsContent>
         </Tabs>
+        <PrivacyControls />
       </main>
       <UpgradeModal open={showUpgrade} onClose={() => setShowUpgrade(false)} />
     </div>

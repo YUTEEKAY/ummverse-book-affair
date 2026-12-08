@@ -1,8 +1,10 @@
 import { useId, useState, type FormEvent } from "react";
+import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { emailAuthError, validateNewPassword } from "@/lib/emailAuth";
 
@@ -12,6 +14,7 @@ export function EmailAuthForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
+  const [acceptedNotice, setAcceptedNotice] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
@@ -24,6 +27,7 @@ export function EmailAuthForm() {
       const invalid = validateNewPassword(password);
       if (invalid) { setError(invalid); return; }
       if (!name.trim()) { setError("Please enter your full name."); return; }
+      if (!acceptedNotice) { setError("Please agree to the Terms and confirm that you have read the Privacy Policy."); return; }
     }
     setBusy(true);
     try {
@@ -33,7 +37,7 @@ export function EmailAuthForm() {
         setMessage("If an account exists for this email, you’ll receive a password reset link.");
       } else if (mode === "signup") {
         const result = await supabase.auth.signUp({ email: email.trim(), password, options: {
-          data: { full_name: name.trim() }, emailRedirectTo: `${window.location.origin}/dashboard`,
+          data: { full_name: name.trim(), terms_accepted_at: new Date().toISOString(), privacy_notice_version: "2026-12-08" }, emailRedirectTo: `${window.location.origin}/dashboard`,
         } });
         if (result.error) { setError(emailAuthError(result.error)); return; }
         setPassword("");
@@ -59,6 +63,10 @@ export function EmailAuthForm() {
       {mode === "signup" && <div className="space-y-2"><Label htmlFor={`${id}-name`}>Full Name</Label><Input id={`${id}-name`} autoComplete="name" value={name} onChange={e => setName(e.target.value)} maxLength={100} required disabled={busy} /></div>}
       <div className="space-y-2"><Label htmlFor={`${id}-email`}>Email</Label><Input id={`${id}-email`} type="email" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} required disabled={busy} /></div>
       {mode !== "forgot" && <div className="space-y-2"><Label htmlFor={`${id}-password`}>Password</Label><Input id={`${id}-password`} type="password" autoComplete={mode === "signup" ? "new-password" : "current-password"} value={password} onChange={e => setPassword(e.target.value)} minLength={mode === "signup" ? 8 : undefined} required disabled={busy} /></div>}
+      {mode === "signup" && <div className="flex items-start gap-3">
+        <Checkbox id={`${id}-notice`} checked={acceptedNotice} onCheckedChange={checked => setAcceptedNotice(checked === true)} disabled={busy} required />
+        <Label htmlFor={`${id}-notice`} className="text-sm font-normal leading-relaxed text-muted-foreground">I agree to the <Link to="/terms" className="text-primary underline">Terms of Service</Link> and confirm that I have read the <Link to="/privacy" className="text-primary underline">Privacy Policy</Link>.</Label>
+      </div>}
       {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
       {message && <p role="status" className="text-sm text-foreground">{message}</p>}
       <Button type="submit" disabled={busy} className="w-full">{busy ? "Please wait…" : mode === "signup" ? "Create Account" : mode === "forgot" ? "Send Reset Link" : "Sign In"}</Button>
