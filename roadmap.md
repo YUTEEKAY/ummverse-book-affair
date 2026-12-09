@@ -62,4 +62,6 @@
 - [x] Update the privacy notice for email sign-in, lawful bases, retention, international processing, reader rights, grievance handling and NDPC complaints.
 - [x] Add explicit sign-up notice and visible analytics accept/reject controls with withdrawal.
 - [x] Add authenticated data export, account deletion and a public privacy-rights request channel with admin handling.
-- [ ] Add focused tests, verify desktop/mobile flows, document operational registration, processor, breach and audit duties, then commit.
+- [x] Add focused tests, verify public request/consent/sign-up flows on desktop and mobile, document operational registration, processor, breach and audit duties; 41 tests pass.
+- [ ] Verify authenticated data export and account deletion with a temporary reader account; the test-session request was not approved. Signed-out access correctly returns 401.
+- [ ] Complete the owner-only NDPC registration, DPO, processor-contract, transfer, retention and audit assessments listed in docs/ndpc-compliance.md.
