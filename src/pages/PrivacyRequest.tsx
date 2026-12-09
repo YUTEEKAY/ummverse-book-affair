@@ -116,7 +116,7 @@ export default function PrivacyRequest() {
         )}
 
         <section className="mt-8 space-y-3 text-sm leading-relaxed text-muted-foreground">
-          <p>Signed-in readers can also download their data or delete their account from the <Link to="/dashboard" className="text-primary underline">dashboard</a>.</p>
+          <p>Signed-in readers can also download their data or delete their account from the <Link to="/dashboard" className="text-primary underline">dashboard</Link>.</p>
           <p>Using this form is not required before contacting the regulator. You may complain directly to the <a href="https://ndpc.gov.ng/" target="_blank" rel="noreferrer" className="text-primary underline">Nigeria Data Protection Commission</a>.</p>
           <p>You can also email <a href="mailto:ummatanko@gmail.com" className="text-primary underline">ummatanko@gmail.com</a> or read our <Link to="/privacy" className="text-primary underline">Privacy Policy</Link>.</p>
         </section>

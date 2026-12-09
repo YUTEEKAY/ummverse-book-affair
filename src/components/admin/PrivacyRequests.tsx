@@ -41,7 +41,7 @@ function RequestCard({ request }: { request: PrivacyRequestRow }) {
       <CardHeader>
         <div className="flex flex-col justify-between gap-2 sm:flex-row">
           <div>
-            <CardTitle className="text-lg capitalize">{request.request_type.replaceAll("_", " ")} request</CardTitle>
+            <CardTitle className="text-lg capitalize">{request.request_type.replace(/_/g, " ")} request</CardTitle>
             <CardDescription>{request.full_name || "No name supplied"} · {request.email}{request.phone ? ` · ${request.phone}` : ""}</CardDescription>
           </div>
           <p className="shrink-0 text-xs text-muted-foreground">{new Date(request.created_at).toLocaleString()}</p>

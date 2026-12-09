@@ -1,13 +1,13 @@
-import test from "node:test";
-import assert from "node:assert/strict";
+// @ts-ignore -- Tests use the project's Bun convention.
+import { expect, test } from "bun:test";
 import { analyticsAllowed, parseAnalyticsConsent } from "./privacyConsent";
 
 test("analytics stays off before a visitor makes a choice", () => {
-  assert.equal(analyticsAllowed(parseAnalyticsConsent(null)), false);
+  expect(analyticsAllowed(parseAnalyticsConsent(null))).toBe(false);
 });
 
 test("only an affirmative analytics choice enables analytics", () => {
-  assert.equal(analyticsAllowed(parseAnalyticsConsent("accepted")), true);
-  assert.equal(analyticsAllowed(parseAnalyticsConsent("rejected")), false);
-  assert.equal(analyticsAllowed(parseAnalyticsConsent("unexpected")), false);
+  expect(analyticsAllowed(parseAnalyticsConsent("accepted"))).toBe(true);
+  expect(analyticsAllowed(parseAnalyticsConsent("rejected"))).toBe(false);
+  expect(analyticsAllowed(parseAnalyticsConsent("unexpected"))).toBe(false);
 });

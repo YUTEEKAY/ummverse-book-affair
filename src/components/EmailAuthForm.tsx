@@ -64,7 +64,7 @@ export function EmailAuthForm() {
       <div className="space-y-2"><Label htmlFor={`${id}-email`}>Email</Label><Input id={`${id}-email`} type="email" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} required disabled={busy} /></div>
       {mode !== "forgot" && <div className="space-y-2"><Label htmlFor={`${id}-password`}>Password</Label><Input id={`${id}-password`} type="password" autoComplete={mode === "signup" ? "new-password" : "current-password"} value={password} onChange={e => setPassword(e.target.value)} minLength={mode === "signup" ? 8 : undefined} required disabled={busy} /></div>}
       {mode === "signup" && <div className="flex items-start gap-3">
-        <Checkbox id={`${id}-notice`} checked={acceptedNotice} onCheckedChange={checked => setAcceptedNotice(checked === true)} disabled={busy} required />
+        <Checkbox id={`${id}-notice`} checked={acceptedNotice} onCheckedChange={checked => setAcceptedNotice(checked === true)} disabled={busy} aria-required="true" />
         <Label htmlFor={`${id}-notice`} className="text-sm font-normal leading-relaxed text-muted-foreground">I agree to the <Link to="/terms" className="text-primary underline">Terms of Service</Link> and confirm that I have read the <Link to="/privacy" className="text-primary underline">Privacy Policy</Link>.</Label>
       </div>}
       {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
