@@ -4,9 +4,10 @@ import { supabase } from '@/integrations/supabase/client';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
-import { Loader2, Shield, Upload, BookOpen, Users, Eye, MessageSquare, Zap, RefreshCw, Home, Store } from 'lucide-react';
+import { Loader2, Shield, Upload, BookOpen, Users, Eye, MessageSquare, Zap, RefreshCw, Home, Store, Star } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { BookManagement } from '@/components/admin/BookManagement';
+import { FeaturedBookManagement } from '@/components/admin/FeaturedBookManagement';
 import { UserManagement } from '@/components/admin/UserManagement';
 import { VendorManager } from '@/components/admin/VendorManager';
 import { PrivacyRequests } from '@/components/admin/PrivacyRequests';
@@ -261,10 +262,14 @@ export default function Admin() {
 
         {/* Book Management Tabs */}
         <Tabs defaultValue="books" className="w-full">
-          <TabsList className="grid w-full grid-cols-2">
+          <TabsList className="grid w-full grid-cols-3">
             <TabsTrigger value="books">
               <BookOpen className="h-4 w-4 mr-2" />
               Book Management
+            </TabsTrigger>
+            <TabsTrigger value="featured-books">
+              <Star className="h-4 w-4 mr-2" />
+              Featured Books
             </TabsTrigger>
             <TabsTrigger value="vendors">
               <Store className="h-4 w-4 mr-2" />
@@ -274,6 +279,10 @@ export default function Admin() {
 
           <TabsContent value="vendors" className="mt-6">
             <VendorManager />
+          </TabsContent>
+
+          <TabsContent value="featured-books" className="mt-6">
+            <FeaturedBookManagement />
           </TabsContent>
 
           <TabsContent value="books" className="mt-6">
